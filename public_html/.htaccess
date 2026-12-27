@@ -1,0 +1,13 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Skip rewriting if the actual file exists
+RewriteCond %{REQUEST_FILENAME} !-f
+
+RewriteRule ^wedding-planners-in-([a-zA-Z0-9-]+)\.php$ landingpage.php?citySlug=$1
+
+
+
+
+
+RewriteRule ^blog/([a-zA-Z0-9-]+)\.php$ blog-details.php?blogslug=$1 

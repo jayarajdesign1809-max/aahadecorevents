@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaha Decor Events</title>
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ========================================
+       CSS RESET & VARIABLES
+    ======================================== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #079be5;
+      --purple: #c34be8;
+      --orange-red: #f0441d;
+      --golden-yellow: #ffd21f;
+      --green: #00a875;
+      --charcoal: #292929;
+      --white: #ffffff;
+      --light-bg: #f8f9fc;
+
+      --gradient-line: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--blue),
+        var(--green),
+        var(--golden-yellow),
+        var(--orange-red)
+      );
+
+      --shadow-header: 0 2px 20px rgba(0, 0, 0, 0.06);
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--light-bg);
+      color: var(--charcoal);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ========================================
+       TOP CONTACT BAR
+    ======================================== */
+    .top-bar {
+      background-color: var(--charcoal);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      padding: 7px 0;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .top-bar .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-bar-left a,
+    .top-bar-left span {
+      color: var(--white);
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-bar-left a:hover,
+    .top-bar-left span:hover {
+      color: var(--golden-yellow);
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-bar-right a {
+      color: var(--white);
+      transition: var(--transition-smooth);
+      font-size: 0.85rem;
+    }
+
+    .top-bar-right a:hover {
+      color: var(--golden-yellow);
+      transform: translateY(-1px);
+    }
+
+    .top-bar-icon {
+      font-size: 0.85rem;
+    }
+
+    /* ========================================
+       MAIN HEADER
+    ======================================== */
+    .main-header {
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-header);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    /* ---------- GRADIENT LINE ---------- */
+    .gradient-line {
+      height: 4px;
+      background: var(--gradient-line);
+      width: 100%;
+    }
+
+    /* ========================================
+       LOGO
+    ======================================== */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--gradient-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: var(--white);
+      border-radius: 9px;
+    }
+
+    .logo-icon span {
+      position: relative;
+      z-index: 1;
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: var(--gradient-line);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-text .brand-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text .brand-name .aaha {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-text .brand-name .decor {
+      color: var(--charcoal);
+    }
+
+    .logo-text .tagline {
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: #888;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    /* ========================================
+       NAVIGATION
+    ======================================== */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .main-nav > li {
+      position: relative;
+    }
+
+    .main-nav > li > a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      border-radius: 8px;
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .main-nav > li > a:hover,
+    .main-nav > li > a.active {
+      color: var(--blue);
+      background-color: rgba(7, 155, 229, 0.06);
+    }
+
+    .main-nav > li > a .arrow {
+      font-size: 0.6rem;
+      transition: transform 0.3s ease;
+      margin-top: 1px;
+    }
+
+    .main-nav > li:hover > a .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* ---------- DROPDOWN ---------- */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      min-width: 260px;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04);
+      padding: 10px 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      z-index: 999;
+    }
+
+    .dropdown::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      background: var(--white);
+      border-radius: 3px;
+      rotate: 45deg;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      border-left: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    /* invisible bridge so hover doesn't break */
+    .main-nav > li::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 16px;
+    }
+
+    .main-nav > li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: #555;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .dropdown li a::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: var(--transition-smooth);
+      flex-shrink: 0;
+    }
+
+    .dropdown li a:hover {
+      color: var(--blue);
+      background: rgba(7, 155, 229, 0.04);
+      padding-left: 26px;
+    }
+
+    .dropdown li a:hover::before {
+      background: var(--blue);
+      box-shadow: 0 0 0 3px rgba(7, 155, 229, 0.12);
+    }
+
+    /* ========================================
+       CTA BUTTON
+    ======================================== */
+    .header-cta {
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--orange-red), #e83a15);
+      color: var(--white);
+      font-family: "Poppins", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 15px rgba(240, 68, 29, 0.3);
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #e83a15, var(--orange-red));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 50px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(240, 68, 29, 0.4);
+    }
+
+    .cta-btn:hover::before {
+      opacity: 1;
+    }
+
+    .cta-btn span,
+    .cta-btn .arrow-icon {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btn .arrow-icon {
+      transition: transform 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .cta-btn:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+
+    /* ========================================
+       MOBILE HAMBURGER
+    ======================================== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1100;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--charcoal);
+      border-radius: 4px;
+      transition: var(--transition-smooth);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* ========================================
+       MOBILE OVERLAY
+    ======================================== */
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1049;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-overlay.active {
+      opacity: 1;
+    }
+
+ 
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 1100px) {
+      .main-nav > li > a {
+        padding: 10px 10px;
+        font-size: 0.82rem;
+      }
+
+      .cta-btn {
+        padding: 10px 20px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-overlay {
+        display: block;
+        pointer-events: none;
+      }
+
+      .mobile-overlay.active {
+        pointer-events: all;
+      }
+
+      .main-nav {
+        position: fixed;
+        top: 0;
+        right: -320px;
+        width: 300px;
+        height: 100vh;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 90px 20px 30px;
+        gap: 0;
+        overflow-y: auto;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.1);
+        z-index: 1050;
+      }
+
+      .main-nav.open {
+        right: 0;
+      }
+
+      .main-nav > li > a {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        border-radius: 10px;
+        justify-content: space-between;
+      }
+
+      .dropdown {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        border-radius: 10px;
+        background: var(--light-bg);
+        padding: 4px 0;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 1;
+        visibility: visible;
+        transition: max-height 0.4s ease, padding 0.3s ease;
+      }
+
+      .dropdown::before {
+        display: none;
+      }
+
+      .main-nav > li::after {
+        display: none;
+      }
+
+      .main-nav > li.dropdown-open .dropdown {
+        max-height: 600px;
+        padding: 8px 0;
+        margin-bottom: 4px;
+      }
+
+      .main-nav > li:hover .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .dropdown li a {
+        padding: 10px 20px 10px 28px;
+        font-size: 0.85rem;
+      }
+
+      .dropdown li a:hover {
+        padding-left: 34px;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .main-nav .mobile-cta {
+        display: block;
+        margin-top: 20px;
+        padding: 0 16px;
+      }
+
+      .main-nav .mobile-cta .cta-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 28px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-bar-left {
+        gap: 14px;
+        font-size: 0.7rem;
+      }
+
+      .top-bar-right {
+        display: none;
+      }
+
+      .header-inner {
+        height: 68px;
+      }
+
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .logo-text .brand-name {
+        font-size: 1.2rem;
+      }
+
+      .demo-hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==========================================
+       TOP CONTACT BAR
+  ========================================== -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span>
+          <span class="top-bar-icon">📍</span> Chennai, Tamil Nadu
+        </span>
+        <a href="tel:+919876543210">
+          <span class="top-bar-icon">📞</span> +91 98765 43210
+        </a>
+        <a href="mailto:info@aahadecorevents.com">
+          <span class="top-bar-icon">✉️</span> info@aahadecorevents.com
+        </a>
+      </div>
+      <div class="top-bar-right">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="YouTube">🎬</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAIN HEADER
+  ========================================== -->
+  <header class="main-header">
+    <!-- Gradient Line -->
+    <div class="gradient-line"></div>
+
+    <div class="header-inner">
+      <!-- LOGO -->
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <span>A</span>
+        </div>
+        <div class="logo-text">
+          <div class="brand-name">
+            <span class="aaha">Aaha</span>
+            <span class="decor"> Decor Events</span>
+          </div>
+          <div class="tagline">Your Vision, Our Expertise</div>
+        </div>
+      </a>
+
+      <!-- NAVIGATION -->
+      <ul class="main-nav" id="mainNav">
+        <li>
+          <a href="#" class="active">Home</a>
+        </li>
+        <li>
+          <a href="#">About Us</a>
+        </li>
+
+        <!-- EVENTS DROPDOWN -->
+        <li>
+          <a href="#">
+            Events <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown">
+            <li><a href="wedding-planners-in-chennai.php">Wedding &amp; Reception</a></li>
+            <li><a href="engagement-planners-in-chennai.php">Engagement</a></li>
+            <li><a href="corporate-event-management-in-chennai.php">Corporate Events</a></li>
+            <li><a href="birthday-event-planners-in-chennai.php">Birthday Party</a></li>
+            <li><a href="anniversary-event-planners-in-chennai.php">Anniversary / Private Parties</a></li>
+            <li><a href="house-warming-decoration-in-chennai.php">House Warming Ceremony</a></li>
+            <li><a href="temple-and-social-event-planners-in-chennai.php">Temple / Social Events</a></li>
+            <li><a href="school-event-organizer-in-chennai.php">Annual / School Day Function</a></li>
+            <li><a href="baby-shower-event-planners-in-chennai.php">Baby Shower (Seemantham)</a></li>
+            <li><a href="puberty-function-stage-decoration-in-chennai.php">Puberty Ceremony</a></li>
+          </ul>
+        </li>
+        
+
+        <!-- SERVICES DROPDOWN -->
+        <li>
+          <a href="#">
+            Our Services <span class="arrow">▼</span>
+          </a>
+          <ul class="dropdown">
+            <li><a href="#">Flower Decoration</a></li>
+            <li><a href="#">Stage Decoration</a></li>
+            <li><a href="#">DJ Parties</a></li>
+            <li><a href="#">Light &amp; Sounds</a></li>
+            <li><a href="#">Entertainment</a></li>
+            <li><a href="#">Hair Style &amp; Makeup</a></li>
+            <li><a href="#">Photography &amp; Videography</a></li>
+            <li><a href="#">Infrastructure &amp; Furniture</a></li>
+            <li><a href="#">Catering</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact Us</a></li>
+
+        <!-- Mobile-only CTA -->
+        <li class="mobile-cta" style="display: none">
+          <a href="#" class="cta-btn">
+            <span>Get a Quote</span>
+            <span class="arrow-icon">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- CTA BUTTON -->
+      <div class="header-cta">
+        <a href="#" class="cta-btn">
+          <span>Get a Quote</span>
+          <span class="arrow-icon">→</span>
+        </a>
+      </div>
+
+      <!-- HAMBURGER -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+  <!-- ==========================================
+       JAVASCRIPT
+  ========================================== -->
+  <script>
+    // ---- Mobile Menu Toggle ----
+    const hamburger = document.getElementById("hamburger");
+    const mainNav = document.getElementById("mainNav");
+    const overlay = document.getElementById("mobileOverlay");
+    const mobileCta = document.querySelector(".mobile-cta");
+
+    function toggleMenu() {
+      hamburger.classList.toggle("active");
+      mainNav.classList.toggle("open");
+      overlay.classList.toggle("active");
+      document.body.style.overflow = mainNav.classList.contains("open")
+        ? "hidden"
+        : "";
+    }
+
+    hamburger.addEventListener("click", toggleMenu);
+    overlay.addEventListener("click", toggleMenu);
+
+    // Show mobile CTA inside nav on small screens
+    function handleResize() {
+      if (window.innerWidth <= 960) {
+        mobileCta.style.display = "block";
+      } else {
+        mobileCta.style.display = "none";
+        mainNav.classList.remove("open");
+        hamburger.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    }
+    window.addEventListener("resize", handleResize);
+    handleResize();
+
+    // ---- Mobile Dropdown Toggle ----
+    const dropdownParents = document.querySelectorAll(
+      ".main-nav > li"
+    );
+
+    dropdownParents.forEach((item) => {
+      const link = item.querySelector("a");
+      const dropdown = item.querySelector(".dropdown");
+
+      if (dropdown) {
+        link.addEventListener("click", (e) => {
+          if (window.innerWidth <= 960) {
+            e.preventDefault();
+            // Close other open dropdowns
+            dropdownParents.forEach((other) => {
+              if (other !== item) other.classList.remove("dropdown-open");
+            });
+            item.classList.toggle("dropdown-open");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
